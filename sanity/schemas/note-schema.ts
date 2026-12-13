@@ -11,6 +11,12 @@ const announcement = {
 
     },
     {
+      name: 'author',
+      title: 'Author (optional)',
+      type: 'string',
+      description: 'Shown under the title. Leave empty if there is no author to credit.',
+    },
+    {
       name: "slug",
       title: "Slug",
       type: "slug",
@@ -39,6 +45,22 @@ const announcement = {
       options: {
         accept: 'application/pdf',
       }
+    },
+    {
+      name: 'pdfLayout',
+      title: 'PDF Layout',
+      type: 'string',
+      description: 'How the PDF pages are shown. Spreads only appear on desktop; phones always show single pages.',
+      options: {
+        list: [
+          { title: 'Single pages', value: 'single' },
+          { title: 'Two-page spreads', value: 'spreads' },
+          { title: 'Cover on its own, then spreads', value: 'coverSpreads' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'single',
+      hidden: ({ parent }: { parent?: { pdf?: unknown } }) => !parent?.pdf,
     },
     {
       name: 'eventDescription',

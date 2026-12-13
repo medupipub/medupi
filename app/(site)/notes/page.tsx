@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Footer from '@/components/Footer';
 import PortableTextRenderer from "@/components/PortableTextRenderer";
 import NotesPdfClient from '@/components/NotesPdfClient';
+import NoteTitle from '@/components/NoteTitle';
 
 export const revalidate = 60;
 
@@ -42,7 +43,7 @@ export default async function NotesPage() {
 
                         return (
                             <div key={note._id} className="w-full">
-                                
+
                                 {/* 1. Separator & Date (Only show between items) */}
                                 {noteIndex > 0 && (
                                     <div className="w-full flex flex-col items-center my-16">
@@ -56,21 +57,15 @@ export default async function NotesPage() {
                                 {/* 2. Individual Note Content */}
                                 <div className="mb-32 flex flex-col items-center">
 
-                                    {/* Title: Fully Centered */}
-                                    <div className="w-full flex justify-center">
-                                        <div className="w-full max-w-screen-xl px-5 text-center">
-                                            <h2 className="text-[clamp(1.5em,4vw,3em)] py-7">
-                                                {note.title}
-                                            </h2>
-                                        </div>
-                                    </div>
+                                    {/* Title + Author */}
+                                    <NoteTitle title={note.title} author={note.author} />
 
                                     {/* Centered Media Row (Image + PDF) */}
                                     <div className="w-full flex justify-center px-4 overflow-hidden">
                                         <div className="flex flex-col min-[995px]:flex-row gap-8 min-[1536px]:gap-16 items-center min-[995px]:items-start w-full max-w-[1200px] min-[1536px]:max-w-[1600px] justify-center">
 
                                             {/* Column A: Image Wrapper */}
-                                            <div className="w-full flex flex-col items-center 
+                                            {note.images?.[0] && (<div className="w-full flex flex-col items-center 
                                                 min-[995px]:w-fit 
                                                 max-w-[450px] 
                                                 max-[599px]:max-w-[350px] 
@@ -97,17 +92,19 @@ export default async function NotesPage() {
                                                     </>
                                                 )}
                                             </div>
+                                            )}
 
                                             {/* Column B: PDF Wrapper */}
-                                            <div className="w-full flex justify-center 
-                                                min-[995px]:w-fit 
-                                                max-w-[450px] 
-                                                max-[599px]:max-w-[350px] 
-                                                max-[399px]:max-w-[290px]
-                                                min-[1536px]:max-w-none"
+                                            <div className={`w-full flex justify-center 
+    min-[995px]:w-fit 
+    max-w-[450px] 
+    max-[599px]:max-w-[350px] 
+    max-[399px]:max-w-[290px]
+    min-[1536px]:max-w-none
+    ${note.pdfLayout && note.pdfLayout !== 'single' ? 'min-[995px]:max-w-none' : ''}`}
                                             >
                                                 {note.pdf?.asset?.url && (
-                                                    <NotesPdfClient url={note.pdf.asset.url} title={note.title} />
+                                                    <NotesPdfClient url={note.pdf.asset.url} title={note.title} layout={note.pdfLayout} />
                                                 )}
                                             </div>
 

@@ -157,6 +157,7 @@ export async function getNotes(): Promise<Note[]> {
       _id,
       _createdAt,
       title,
+      author,
       "slug": slug.current,
       "images": images[].asset->url,
       captions,
@@ -166,7 +167,7 @@ export async function getNotes(): Promise<Note[]> {
     originalFilename,
     size
   }
-},
+},pdfLayout,
       eventDescription,
       validUntil,
       eventDates[] {
@@ -187,6 +188,7 @@ export async function getNote(slug: string): Promise<Note> {
       _id,
       _createdAt,
       title,
+      author,
       "slug": slug.current,
       "images": images[].asset->url,
       captions,
@@ -196,7 +198,7 @@ export async function getNote(slug: string): Promise<Note> {
     originalFilename,
     size
   }
-},
+},pdfLayout,
       eventDescription,
       validUntil,
       eventDates[] {
