@@ -3,3 +3,5 @@ node_modules
 .next
 dist
 .env.local
+Claude outputs/
+.DS_Store
