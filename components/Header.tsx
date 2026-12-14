@@ -93,7 +93,7 @@ export default function Header({ pages }: { pages: Page[] }) {
               <Link href="/announcements" className="hover:underline whitespace-nowrap">
                 Archive
               </Link>
-              <Link href="/notes" className="hover:underline whitespace-nowrap">
+              <Link href="/tsupa" className="hover:underline whitespace-nowrap">
                 Notes
               </Link>
             </div>
@@ -133,7 +133,7 @@ export default function Header({ pages }: { pages: Page[] }) {
               Archive
             </Link>
             <Link
-              href="/notes"
+              href="/tsupa"
               onClick={() => setMenuOpen(false)}
               className="hover:underline whitespace-nowrap"
             >

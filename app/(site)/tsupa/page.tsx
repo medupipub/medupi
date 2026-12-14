@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import PortableTextRenderer from "@/components/PortableTextRenderer";
 import NotesPdfClient from '@/components/NotesPdfClient';
 import NoteTitle from '@/components/NoteTitle';
+import ScrollToHash from '@/components/ScrollToHash';
 
 export const revalidate = 60;
 
@@ -28,8 +29,8 @@ export default async function NotesPage() {
             >
                 {/* Sidebar */}
                 <div className="font-oso font-semibold leading-[0.9] relative z-20 text-2xl w-[20%] max-w-[200px] p-2.5 pt-12">
-                    <Link href="/notes">
-                        <p className="md:text-[clamp(1rem,2vw,1.5rem)]">Notes Archive</p>
+                    <Link href="/tsupa">
+                        <p className="md:text-[clamp(1rem,2vw,1.5rem)]">tsupa</p>
                     </Link>
                 </div>
 
@@ -47,15 +48,23 @@ export default async function NotesPage() {
                                 {/* 1. Separator & Date (Only show between items) */}
                                 {noteIndex > 0 && (
                                     <div className="w-full flex flex-col items-center my-16">
+                                
+                                        <Image
+                                            src="/SVG/line_horiz.svg"
+                                            alt=""
+                                            aria-hidden="true"
+                                            width={536}
+                                            height={15}
+                                            className="w-full max-w-[650px] h-auto"
+                                        />
                                         <span className="mb-4 font-oso text-sm uppercase tracking-widest opacity-60">
                                             {noteDate}
                                         </span>
-                                        <div className="w-full max-w-6xl border-t-2 border-black border-dashed opacity-30"></div>
                                     </div>
                                 )}
 
                                 {/* 2. Individual Note Content */}
-                                <div className="mb-32 flex flex-col items-center">
+                                <div id={note.slug} className="mb-32 flex flex-col items-center scroll-mt-32">
 
                                     {/* Title + Author */}
                                     <NoteTitle title={note.title} author={note.author} />
@@ -128,6 +137,7 @@ export default async function NotesPage() {
                     })}
                 </div>
             </section>
+            <ScrollToHash />
             <Footer />
         </div>
     );

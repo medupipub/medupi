@@ -1,3 +1,5 @@
+import type { Rule } from 'sanity';
+
 const announcement = {
   name: 'note',
   title: 'Note',
@@ -24,6 +26,8 @@ const announcement = {
         source: "title",
         maxLength: 96,
       },
+      description: 'Used for direct links: medupipub.com/tsupa/<slug>. Click "Generate" after writing the title.',
+      validation: (rule: Rule) => rule.required(),
     },
     {
       name: 'images',

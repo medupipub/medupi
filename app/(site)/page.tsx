@@ -66,10 +66,10 @@ export default async function Home() {
                       {/* Image left, text right on desktop (stacked on smaller screens) */}
                       <div
                         className={`grid grid-cols-1 gap-8 items-start ${announcement.images?.length
-                            ? announcementsHaveDates
-                              ? 'min-[1280px]:grid-cols-2 min-[1280px]:gap-12'
-                              : 'min-[995px]:grid-cols-2 min-[995px]:gap-12'
-                            : ''
+                          ? announcementsHaveDates
+                            ? 'min-[1280px]:grid-cols-2 min-[1280px]:gap-12'
+                            : 'min-[995px]:grid-cols-2 min-[995px]:gap-12'
+                          : ''
                           }`}
                       >
                         {/* Updated images section with spacing and captions at end */}
@@ -107,74 +107,74 @@ export default async function Home() {
                         </div>
                       </div></div>
                   ))}
-                    </div>
-
-                {/* Conditional Divider - only show if any announcement has eventDates */ }
-                { announcementsHaveDates && (
-                      <>
-                        {/* Vertical divider for md+ screens */}
-                        <Image
-                          id="vert-divider"
-                          className="hidden md:block py-[50px] mt-[100px] ml-[80px] w-[5%] max-h-[650px]"
-                          src="/SVG/line_vert.svg"
-                          alt="Vertical Divider"
-                          width="40"
-                          height="650"
-                        />
-
-                        {/* Horizontal divider for small screens */}
-                        <Image
-                          id="horiz-divider"
-                          className="block md:hidden py-[50px] mx-auto my-4 w-full max-w-[650px] h-auto"
-                          src="/SVG/line_horiz.svg"
-                          alt=""
-                          aria-hidden="true"
-                          role="presentation"
-                          width="40"
-                          height="650"
-                        />
-
-                        {/* Column B */}
-                        <div id="announcements-columnB" className="w-full md:w-[30%] p-[30px]">
-                          <div id="Dates">
-                            <h2 className="text-center">Dates:</h2>
-                            {activeAnnouncements.map((announcement) => (
-                              <div key={announcement._id}>
-                                {/* Only render dates if eventDates exists and has content */}
-                                {announcement.eventDates && announcement.eventDates.length > 0 && (() => {
-                                  const now = new Date();
-
-                                  const upcoming = announcement.eventDates
-                                    .filter(e => new Date(e.date) >= now)
-                                    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-
-                                  const past = announcement.eventDates
-                                    .filter(e => new Date(e.date) < now)
-                                    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-
-                                  const sortedEvents = [...upcoming, ...past];
-
-                                  return sortedEvents.map((event, i) => {
-                                    const isPast = new Date(event.date) < now;
-
-                                    return (
-                                      <div
-                                        key={i}
-                                        className={`mb-4 transition-all duration-300 ${isPast ? 'opacity-50 grayscale' : ''}`}
-                                      >
-                                        <EventBlock event={event} />
-                                      </div>
-                                    );
-                                  });
-                                })()}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </>
-                    )}
                 </div>
+
+                {/* Conditional Divider - only show if any announcement has eventDates */}
+                {announcementsHaveDates && (
+                  <>
+                    {/* Vertical divider for md+ screens */}
+                    <Image
+                      id="vert-divider"
+                      className="hidden md:block py-[50px] mt-[100px] ml-[80px] w-[5%] max-h-[650px]"
+                      src="/SVG/line_vert.svg"
+                      alt="Vertical Divider"
+                      width="40"
+                      height="650"
+                    />
+
+                    {/* Horizontal divider for small screens */}
+                    <Image
+                      id="horiz-divider"
+                      className="block md:hidden py-[50px] mx-auto my-4 w-full max-w-[650px] h-auto"
+                      src="/SVG/line_horiz.svg"
+                      alt=""
+                      aria-hidden="true"
+                      role="presentation"
+                      width="40"
+                      height="650"
+                    />
+
+                    {/* Column B */}
+                    <div id="announcements-columnB" className="w-full md:w-[30%] p-[30px]">
+                      <div id="Dates">
+                        <h2 className="text-center">Dates:</h2>
+                        {activeAnnouncements.map((announcement) => (
+                          <div key={announcement._id}>
+                            {/* Only render dates if eventDates exists and has content */}
+                            {announcement.eventDates && announcement.eventDates.length > 0 && (() => {
+                              const now = new Date();
+
+                              const upcoming = announcement.eventDates
+                                .filter(e => new Date(e.date) >= now)
+                                .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+                              const past = announcement.eventDates
+                                .filter(e => new Date(e.date) < now)
+                                .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+                              const sortedEvents = [...upcoming, ...past];
+
+                              return sortedEvents.map((event, i) => {
+                                const isPast = new Date(event.date) < now;
+
+                                return (
+                                  <div
+                                    key={i}
+                                    className={`mb-4 transition-all duration-300 ${isPast ? 'opacity-50 grayscale' : ''}`}
+                                  >
+                                    <EventBlock event={event} />
+                                  </div>
+                                );
+                              });
+                            })()}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
+            </div>
 
           </section>
         )}
@@ -189,8 +189,8 @@ export default async function Home() {
         >
           {/* Sidebar */}
           <div className="font-oso font-semibold leading-[0.9] relative z-20 text-2xl w-[20%] max-w-[200px] p-2.5 pt-12">
-            <Link href="/notes">
-              <p className="md:text-[clamp(1rem,2vw,1.5rem)]">Notes</p>
+            <Link href="/tsupa">
+              <p className="md:text-[clamp(1rem,2vw,1.5rem)]">tsupa</p>
             </Link>
           </div>
 

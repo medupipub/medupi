@@ -10,7 +10,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-
+  // "Notes" was renamed to "tsupa": send old links to the new address
+  async redirects() {
+    return [
+      { source: '/notes', destination: '/tsupa', permanent: true },
+      { source: '/notes/:note', destination: '/tsupa/:note', permanent: true },
+    ];
+  },
+  
   // Process the react-pdf package
   transpilePackages: ['react-pdf'],
 
